@@ -132,8 +132,8 @@
         <h2>Mettre en ligne et protéger</h2>
         <p>
           Le site est un dossier statique : il est publié sur <strong>GitHub Pages</strong>,
-          sans étape de compilation. L'adresse directe est
-          <code>begy02300.github.io/pixel-lab-snt</code>.
+          sans étape de compilation. L'adresse à partager est l'adresse protégée par Cloudflare :
+          <code>pixel-lab-guard.pixel-lab-snt.workers.dev</code>.
         </p>
         <p>
           Devant cette adresse, un <strong>Worker Cloudflare</strong>
@@ -143,7 +143,7 @@
           de 12 heures avant de laisser passer vers le site.
         </p>
         <p>
-          <strong>Limite connue&nbsp;:</strong> l'adresse GitHub Pages reste joignable directement.
+          <strong>Limite connue&nbsp;:</strong> l'adresse d'origine (non affichée) reste joignable directement pour qui connaît son URL.
           Seule l'adresse partagée, en <code>workers.dev</code>, passe par ce filtre.
           Un robot capable d'exécuter du JavaScript et de garder ses cookies pourrait
           aussi passer : c'est une protection simple, pas le «&nbsp;Bot Fight Mode&nbsp;»

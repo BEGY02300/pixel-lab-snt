@@ -104,6 +104,7 @@ code {
 .links::-webkit-scrollbar { display: none; }
 
 .links a {
+  position: relative;
   font-family: var(--mono);
   font-size: .78rem;
   letter-spacing: .08em;
@@ -113,15 +114,27 @@ code {
   white-space: nowrap;
 }
 
+.links a::after {
+  content: "";
+  position: absolute;
+  left: .8rem;
+  right: .8rem;
+  bottom: .3rem;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .18s ease;
+}
+
 .links a:hover { color: var(--accent); }
+.links a:hover::after { transform: scaleX(1); }
 
 .links a.active {
   color: var(--accent);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 7px;
 }
+.links a.active::after { transform: scaleX(1); }
 
 /* ===== Boutons : encre noire, rouge pour l'action principale ============= */
 
@@ -139,7 +152,7 @@ code {
   text-transform: uppercase;
   border: 1.5px solid var(--ink);
   cursor: pointer;
-  transition: background .15s, color .15s, border-color .15s;
+  transition: background .15s, color .15s, border-color .15s, transform .12s;
 }
 
 .btn.primary {
@@ -153,6 +166,7 @@ code {
 .btn.ghost:hover { background: var(--ink); color: var(--paper); }
 
 .btn.small { padding: .5rem .9rem; font-size: .76rem; }
+.btn:active { transform: translateY(1px); }
 
 /* ===== Accueil : titre à gauche, pas de rangée de chiffres ================ */
 
@@ -451,6 +465,9 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: grab;
 }
 input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; }
+input[type="range"]::-webkit-slider-thumb { transition: transform .15s ease; }
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.18); }
+input[type="range"]::-moz-range-thumb:hover { transform: scale(1.18); }
 
 input[type="range"]::-moz-range-track {
   height: 5px;
@@ -667,6 +684,7 @@ input[type="range"]::-moz-range-thumb {
   background: #000;
   border: 1.5px solid var(--ink);
   flex-shrink: 0;
+  transition: background-color .12s;
 }
 
 .pixel-rgb {
@@ -900,6 +918,62 @@ footer {
 
 .footer-inner b { color: var(--ink); }
 
+/* ===== Animations sobres : le film avance, les calculs se voient ======== */
+
+/* Perforations de pellicule : motif plat répété, aucun dégradé.
+   Le motif avance d'une perforation à la fois, comme dans un appareil. */
+.film-strip {
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='20'%3E%3Crect x='5' y='5' width='16' height='10' rx='2' fill='%231a1712'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 30px 20px;
+}
+
+@keyframes filmAdvance { to { background-position-x: 30px; } }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Lettrine magazine sur les introductions */
+.lead::first-letter,
+.page-head p::first-letter {
+  font-size: 2.35em;
+  float: left;
+  line-height: .82;
+  padding: .05em .12em 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Les lignes du tableau apparaissent au rythme où JavaScript les calcule */
+tbody tr { animation: rowIn .35s ease both; }
+tbody tr:nth-child(2) { animation-delay: .06s; }
+tbody tr:nth-child(3) { animation-delay: .12s; }
+tbody tr:nth-child(4) { animation-delay: .18s; }
+tbody tr:nth-child(5) { animation-delay: .24s; }
+tbody tr:nth-child(6) { animation-delay: .3s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .film-strip { animation: filmAdvance 2.4s linear infinite; }
+
+  /* Entrée unique du héros et des en-têtes, en cascade courte */
+  .hero .kicker { animation: riseIn .5s ease both; }
+  .hero h1 { animation: riseIn .6s .08s ease both; }
+  .hero .lead { animation: riseIn .6s .16s ease both; }
+  .hero-meta { animation: riseIn .6s .24s ease both; }
+  .hero-cta { animation: riseIn .6s .32s ease both; }
+  .card { animation: riseIn .55s ease both; }
+  .card:nth-child(2) { animation-delay: .12s; }
+  .card:nth-child(3) { animation-delay: .24s; }
+  .page-head h1 { animation: riseIn .55s ease both; }
+  .page-head p { animation: riseIn .55s .1s ease both; }
+}
+
 /* ===== Responsive ========================================================= */
 
 @media (max-width: 940px) {
@@ -928,5 +1002,14 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
   .card, .card-link span, .btn, .chip, .thumb { transition: none; }
+}
+
+/* ===== Impression : la planche-contact sur papier ======================== */
+
+@media print {
+  .nav, .film-strip, .hero-cta, .btn, .toolbar, .panel-actions, footer { display: none !important; }
+  body { background: #fff; }
+  .card, .panel, .photo-frame, .notice, .table-card { box-shadow: none; }
 }

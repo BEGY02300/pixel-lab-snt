@@ -12,7 +12,7 @@ CONTENU DU DOSSIER
   compression.html ... comparaison JPEG / PNG avec poids réels des fichiers
   comment.html ....... « Comment j'ai fait » : méthode, code, difficultés
   css/style.css ...... design planche-contact (papier crème, rouge chambre noire)
-  js/main.js ......... script commun (apparition au défilement)
+  js/main.js ......... script commun de toutes les pages
   js/samples.js ...... images d'exemple dessinées en code
   js/editeur.js ...... logique de l'éditeur
   js/pixels.js ....... logique de l'inspecteur
@@ -27,9 +27,6 @@ EN LIGNE
 --------
 Adresse protégée (à partager) :
   https://pixel-lab-guard.pixel-lab-snt.workers.dev
-
-Adresse GitHub Pages d'origine (sans protection anti-bots) :
-  https://begy02300.github.io/pixel-lab-snt/
 
 Dépôt GitHub :
   https://github.com/BEGY02300/pixel-lab-snt
