@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La photographie numérique — Pixel Lab · SNT</title>
+  <meta name="description" content="Pixel Lab explique la photographie numérique avec trois pages interactives : modifier les pixels, lire leurs valeurs RVB et comparer PNG et JPEG.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3261e'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23f3ecdc' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f3ecdc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
+          </svg>
+        </span>
+        Pixel<em>Lab</em>
+      </a>
+      <nav class="links" aria-label="Navigation principale">
+        <a class="active" href="index.html">Accueil</a>
+        <a href="editeur.html">Éditeur</a>
+        <a href="pixels.html">Pixels</a>
+        <a href="compression.html">Compression</a>
+        <a href="comment.html">Comment j'ai fait</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">SNT · Seconde 2de GT — La photographie numérique</span>
+        <h1>La photographie<br><span class="accent">numérique</span></h1>
+        <p class="lead">
+          Quand vous prenez une photo, l'appareil transforme la lumière en nombres.
+          Ces pages montrent ce que contiennent ces nombres, comment on les modifie,
+          et pourquoi un fichier JPEG prend moins de place qu'un PNG.
+        </p>
+        <p class="hero-meta">Capteur <b>→</b> grille de pixels <b>→</b> trois nombres par pixel <b>→</b> fichier JPEG</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="editeur.html">Commencer par l'éditeur <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="comment.html">Comment ce site a été fait</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ateliers">
+      <div class="container">
+        <span class="kicker">Planche-contact</span>
+        <h2>Trois pages, trois questions</h2>
+        <p class="sub">
+          Chaque page répond à une question du programme. Les réglages agissent sur
+          les pixels en direct, dans le navigateur : les poids et les valeurs affichés
+          sont ceux de votre machine, pas des exemples écrits à l'avance.
+        </p>
+
+        <div class="card-grid">
+          <a class="card" href="editeur.html">
+            <span class="frame-top"><span class="frame-num">Cadre 01</span><span>Éditeur</span></span>
+            <h3>Modifier une image</h3>
+            <p>
+              Luminosité, contraste, saturation, filtre noir et blanc ou négatif :
+              bougez un curseur et regardez l'image et son histogramme changer.
+            </p>
+            <span class="spec-line">Réglages en direct · Histogramme RVB</span>
+            <span class="card-link">Ouvrir l'éditeur <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="card" href="pixels.html">
+            <span class="frame-top"><span class="frame-num">Cadre 02</span><span>Pixels</span></span>
+            <h3>Lire la valeur d'un pixel</h3>
+            <p>
+              Survolez la photo. La loupe grossit 12 × 12 pixels et affiche les trois
+              nombres — rouge, vert, bleu — du pixel pointé.
+            </p>
+            <span class="spec-line">Zoom ×20 · RVB et hexadécimal</span>
+            <span class="card-link">Inspecter les pixels <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="card" href="compression.html">
+            <span class="frame-top"><span class="frame-num">Cadre 03</span><span>Compression</span></span>
+            <h3>JPEG ou PNG&nbsp;?</h3>
+            <p>
+              La même image pèse 160 Ko en PNG et 27 Ko en JPEG qualité 85.
+              Déplacez le curseur de qualité et regardez ce que la compression supprime.
+            </p>
+            <span class="spec-line">Qualité 1 à 100 · Poids réel du fichier</span>
+            <span class="card-link">Comparer les formats <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice">
+          <div>
+            <span class="kicker">Au programme</span>
+            <h2>Le chapitre en quatre idées</h2>
+            <p>
+              Le programme de SNT demande de suivre le trajet de la lumière jusqu'au
+              fichier : capteur, pixel, codage, compression. Ces quatre points reviennent
+              dans les trois pages qui précèdent.
+            </p>
+            <div class="tags">
+              <span class="tag">Capteur</span>
+              <span class="tag">Pixel</span>
+              <span class="tag">RVB</span>
+              <span class="tag">Définition</span>
+              <span class="tag">JPEG · PNG</span>
+            </div>
+          </div>
+          <ul>
+            <li>Un pixel = trois nombres entre 0 et 255</li>
+            <li>Une photo de téléphone fait souvent 4000 × 3000 pixels</li>
+            <li>PNG garde tous les pixels, JPEG en supprime</li>
+            <li>Le poids dépend de la définition et du format</li>
+          </ul>
+        </div>
+
+        <div class="outro">
+          <span class="kicker">Méthode</span>
+          <h2>Comment ce site a été fabriqué</h2>
+          <p>
+            Les images d'exemple sont dessinées par le code, les filtres sont des calculs
+            du navigateur, et la compression JPEG est réelle. La dernière page du menu
+            décrit les choix techniques et les difficultés rencontrées.
+          </p>
+          <a class="btn ghost" href="comment.html">Lire « Comment j'ai fait » <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><b>Pixel Lab</b> — SNT · Seconde 2de GT</span>
+      <span>Fait en HTML, CSS et JavaScript, sans librairie</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

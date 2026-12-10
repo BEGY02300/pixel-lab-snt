@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment j'ai fait — Pixel Lab · SNT</title>
+  <meta name="description" content="Fabrication du site Pixel Lab : images dessinées en canvas, calculs du navigateur, difficultés rencontrées, mise en ligne sur GitHub Pages et protection Cloudflare.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3261e'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23f3ecdc' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f3ecdc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
+          </svg>
+        </span>
+        Pixel<em>Lab</em>
+      </a>
+      <nav class="links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="editeur.html">Éditeur</a>
+        <a href="pixels.html">Pixels</a>
+        <a href="compression.html">Compression</a>
+        <a class="active" href="comment.html">Comment j'ai fait</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-head container">
+      <span class="kicker">Méthode</span>
+      <h1>Comment j'ai fait</h1>
+      <p>
+        Cette page décrit la fabrication du site : le choix des images, le code qui
+        modifie les pixels, les difficultés rencontrées et la mise en ligne.
+        Elle complète les trois ateliers.
+      </p>
+    </header>
+
+    <section class="container workspace">
+      <div class="step" style="margin-top:0;border-top:none;padding-top:.2rem">
+        <span class="step-num">01</span>
+        <h2>Partir du programme</h2>
+        <p>
+          Le chapitre de SNT pose trois questions : <strong>qu'est-ce qu'un pixel</strong>,
+          <strong>comment sa couleur est codée</strong>, et <strong>pourquoi un JPEG pèse
+          moins lourd qu'un PNG</strong>. J'ai fait une page par question, avec une démo
+          à manipuler plutôt qu'un long texte à lire.
+        </p>
+        <p>
+          Les titres disent donc le résultat attendu : «&nbsp;Un pixel = 3 nombres&nbsp;»,
+          «&nbsp;Lire un histogramme&nbsp;», «&nbsp;JPEG ou PNG : le poids contre la perte&nbsp;».
+          Si la démo suffit à vérifier l'idée, le texte reste court.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">02</span>
+        <h2>Dessiner les images d'exemple</h2>
+        <p>
+          Aucune photo n'est stockée dans le site. Le fichier <code>js/samples.js</code>
+          dessine trois images avec l'élément <code>&lt;canvas&gt;</code> :
+          un paysage (ciel, soleil, collines), des néons et des bulles.
+        </p>
+        <p>
+          <strong>Pourquoi&nbsp;?</strong> Le site reste léger, il fonctionne hors-ligne
+          en ouvrant <code>index.html</code>, et il n'y a pas de droit d'image à vérifier.
+          La limite est claire : ces dessins sont plus simples qu'une vraie photo,
+          mais les calculs derrière restent les mêmes.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">03</span>
+        <h2>Laisser le navigateur calculer</h2>
+        <p>
+          <strong>Modifier.</strong> L'éditeur (<code>js/editeur.js</code>) applique les
+          fonctions CSS <code>brightness()</code>, <code>contrast()</code> et
+          <code>saturate()</code> sur le canvas, puis dessine l'histogramme à partir des
+          pixels lus par <code>getImageData()</code>.
+        </p>
+        <p>
+          <strong>Lire.</strong> L'inspecteur (<code>js/pixels.js</code>) lit le pixel
+          sous la souris, affiche ses trois valeurs et sa position, et grossit un carré
+          de 12 × 12 pixels sans lissage, pour voir les pixels tels qu'ils sont.
+        </p>
+        <p>
+          <strong>Compresser.</strong> La page compression (<code>js/compression.js</code>)
+          utilise <code>toDataURL("image/jpeg", qualité)</code> : c'est le vrai encodeur
+          JPEG du navigateur qui travaille. Le poids du fichier est déduit de la longueur
+          du texte base64 produit (4 caractères pour 3 octets).
+        </p>
+        <ul class="file-list">
+          <li><b>index.html</b> — sommaire et planche-contact des trois pages</li>
+          <li><b>editeur.html</b> + <b>js/editeur.js</b> — réglages, filtres, histogramme</li>
+          <li><b>pixels.html</b> + <b>js/pixels.js</b> — loupe ×20, valeurs RVB, mélangeur</li>
+          <li><b>compression.html</b> + <b>js/compression.js</b> — JPEG contre PNG, tableau des poids</li>
+          <li><b>js/samples.js</b> — les trois images d'exemple, dessinées en code</li>
+          <li><b>css/style.css</b> — papier crème, encre noire, rouge chambre noire</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <span class="step-num">04</span>
+        <h2>Difficultés rencontrées</h2>
+        <p>
+          <strong>Une collision d'identifiant.</strong> La loupe de la page pixels et la
+          case «&nbsp;détail ×3&nbsp;» de la page compression portaient toutes les deux
+          l'identifiant <code>#zoom</code>. La case recevait alors le style de la loupe.
+          Corrigé en renommant la case <code>#detail</code>, des deux côtés (HTML et JavaScript).
+        </p>
+        <p>
+          <strong>Un histogramme trop lent.</strong> Lire chaque pixel d'une image de
+          1200 × 800 à chaque mouvement de curseur prenait trop de temps.
+          La solution : analyser une miniature de 220 pixels de large, assez précise
+          pour dessiner les courbes, et ne redessiner qu'une fois par image affichée.
+        </p>
+        <p>
+          <strong>Des compressions qui se croisent.</strong> Quand on déplace le curseur
+          vite, plusieurs JPEG sont produits en même temps. Le code garde seulement le
+          résultat de la dernière qualité demandée, et le tableau des six qualités est
+          calculé par étapes pour ne pas figer la page.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">05</span>
+        <h2>Mettre en ligne et protéger</h2>
+        <p>
+          Le site est un dossier statique : il est publié sur <strong>GitHub Pages</strong>,
+          sans étape de compilation. L'adresse directe est
+          <code>begy02300.github.io/pixel-lab-snt</code>.
+        </p>
+        <p>
+          Devant cette adresse, un <strong>Worker Cloudflare</strong>
+          (<code>pixel-lab-guard</code>) filtre les visiteurs : les robots connus
+          (leur «&nbsp;user-agent&nbsp;» : curl, Googlebot, scripts…) reçoivent un refus 403&thinsp;;
+          les autres voient d'abord une page de vérification JavaScript, qui pose un cookie
+          de 12 heures avant de laisser passer vers le site.
+        </p>
+        <p>
+          <strong>Limite connue&nbsp;:</strong> l'adresse GitHub Pages reste joignable directement.
+          Seule l'adresse partagée, en <code>workers.dev</code>, passe par ce filtre.
+          Un robot capable d'exécuter du JavaScript et de garder ses cookies pourrait
+          aussi passer : c'est une protection simple, pas le «&nbsp;Bot Fight Mode&nbsp;»
+          payant de Cloudflare.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">06</span>
+        <h2>Ce que j'améliorerais</h2>
+        <p>
+          L'histogramme compte aujourd'hui 64 cases au lieu des 256 niveaux réels :
+          passer à 256 rendrait les pics plus fins. Les photos importées sont réduites
+          à 1400 pixels pour garder la page fluide ; on pourrait proposer de garder la
+          taille d'origine. Enfin, une page sur les métadonnées EXIF (appareil, date,
+          position) compléterait le chapitre, car une photo contient plus que des pixels.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">07</span>
+        <h2>Sources</h2>
+        <ul class="src-list">
+          <li>Programme de SNT, Seconde GT — Éduscol, thème « La photographie numérique »</li>
+          <li>MDN Web Docs — CanvasRenderingContext2D : filtres CSS, getImageData, toDataURL</li>
+          <li>JPEG (ITU T.81) — blocs de 8 × 8 pixels, transformation et quantification</li>
+          <li>Documentations GitHub Pages et Cloudflare Workers — déploiement statique et Workers</li>
+        </ul>
+        <p>
+          Le site ne contient aucune librairie externe et aucun envoi de données :
+          les images importées restent dans le navigateur.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><b>Pixel Lab</b> — SNT · Seconde 2de GT</span>
+      <span>Fait en HTML, CSS et JavaScript, sans librairie</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

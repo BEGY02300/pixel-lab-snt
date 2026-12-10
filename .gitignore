@@ -1,0 +1,5 @@
+# Hors du dépôt public GitHub Pages :
+# le Worker Cloudflare et les notes de travail restent en local.
+cloudflare-worker/
+ETAT.md
+.netlify/
