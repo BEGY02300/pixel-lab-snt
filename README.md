@@ -1,24 +1,25 @@
 # Pixel Lab — La photographie numérique (SNT, 2de GT)
 
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-site_en_direct-F38020?logo=cloudflare&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-statique-E34F26?logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanille-F7DF1E?logo=javascript&logoColor=black)
+
 Un mini-site interactif pour le chapitre « La photographie numérique » :
 modifier les pixels, lire leurs valeurs RVB et comparer PNG et JPEG,
 avec des calculs faits en direct par le navigateur.
 
-> **Adresse à partager (protégée par Cloudflare) :**
-> https://pixel-lab-guard.pixel-lab-snt.workers.dev
+> **Adresse à partager (Cloudflare Pages, en direct) :**
+> https://pixel-lab-snt.pages.dev
 
-L'adresse d'origine n'est pas affichée : tout le trafic passe par le
-Worker Cloudflare `pixel-lab-guard` (voir « Protection » ci-dessous).
-
-## Les pages
+## En un coup d'œil
 
 | Page | Ce qu'on y apprend |
 |---|---|
-| [Accueil](https://pixel-lab-guard.pixel-lab-snt.workers.dev/) | Sommaire en planche-contact et les quatre idées du chapitre |
-| [Éditeur](https://pixel-lab-guard.pixel-lab-snt.workers.dev/editeur.html) | Luminosité, contraste, saturation, filtres et histogramme RVB |
-| [Pixels](https://pixel-lab-guard.pixel-lab-snt.workers.dev/pixels.html) | Loupe ×20, valeurs RVB et hexadécimales, mélange des trois canaux |
-| [Compression](https://pixel-lab-guard.pixel-lab-snt.workers.dev/compression.html) | Poids réel d'un JPEG selon la qualité, comparé au PNG |
-| [Comment j'ai fait](https://pixel-lab-guard.pixel-lab-snt.workers.dev/comment.html) | Méthode de fabrication, difficultés rencontrées, sources |
+| [Accueil](https://pixel-lab-snt.pages.dev/) | Sommaire en planche-contact et les quatre idées du chapitre |
+| [Éditeur](https://pixel-lab-snt.pages.dev/editeur.html) | Luminosité, contraste, saturation, filtres et histogramme RVB |
+| [Pixels](https://pixel-lab-snt.pages.dev/pixels.html) | Loupe ×20, valeurs RVB et hexadécimales, mélange des trois canaux |
+| [Compression](https://pixel-lab-snt.pages.dev/compression.html) | Poids réel d'un JPEG selon la qualité, comparé au PNG |
+| [Comment j'ai fait](https://pixel-lab-snt.pages.dev/comment.html) | Méthode de fabrication, difficultés rencontrées, sources |
 
 ## Technique
 
@@ -28,21 +29,13 @@ Worker Cloudflare `pixel-lab-guard` (voir « Protection » ci-dessous).
 - Le site fonctionne hors-ligne en ouvrant `index.html`
 - Design « planche-contact » : papier crème, encre noire, rouge chambre noire,
   titres en serif système, valeurs techniques en police mono
-
-## Protection
-
-Devant l'hébergement, un Worker Cloudflare sert de reverse proxy :
-
-- les robots connus (user-agent : curl, Googlebot, scripts d'aspiration…)
-  reçoivent un refus 403 ;
-- les autres visiteurs passent d'abord une page de vérification JavaScript
-  qui pose un cookie de 12 heures ;
-- les réponses portent des en-têtes de sécurité
+- Hébergement Cloudflare Pages en direct ; les en-têtes de sécurité
   (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
-  `Permissions-Policy`).
+  `Permissions-Policy`) sont posés par le fichier `_headers`
 
-Limite connue : un robot capable d'exécuter du JavaScript et de garder ses
-cookies peut passer — c'est une protection simple, pas un pare-feu payant.
+Limite connue : l'adresse est publique et directe, sans filtre anti-robots.
+C'est un site scolaire statique, sans compte ni donnée personnelle :
+l'accès simple et direct a été préféré à un intermédiaire.
 
 ## Développement local
 
@@ -53,10 +46,12 @@ git clone https://github.com/BEGY02300/pixel-lab-snt.git
 
 Structure :
 
-```
+```text
 index.html  editeur.html  pixels.html  compression.html  comment.html
 css/style.css
 js/main.js  js/samples.js  js/editeur.js  js/pixels.js  js/compression.js
+_headers        # en-têtes de sécurité Cloudflare Pages
+wrangler.toml   # configuration du projet Cloudflare Pages
 ```
 
 ## Projet

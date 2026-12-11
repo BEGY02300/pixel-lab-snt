@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comment j'ai fait — Pixel Lab · SNT</title>
-  <meta name="description" content="Fabrication du site Pixel Lab : images dessinées en canvas, calculs du navigateur, difficultés rencontrées, mise en ligne sur GitHub Pages et protection Cloudflare.">
+  <meta name="description" content="Fabrication du site Pixel Lab : images dessinées en canvas, calculs du navigateur, difficultés rencontrées et mise en ligne sur Cloudflare Pages.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Comment j'ai fait — Pixel Lab · SNT">
+  <meta property="og:description" content="Fabrication du site Pixel Lab : images dessinées en canvas, calculs du navigateur, difficultés rencontrées et mise en ligne sur Cloudflare Pages.">
+  <meta property="og:url" content="https://pixel-lab-snt.pages.dev/comment.html">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3261e'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23f3ecdc' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f3ecdc'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -129,25 +135,21 @@
 
       <div class="step">
         <span class="step-num">05</span>
-        <h2>Mettre en ligne et protéger</h2>
+        <h2>Mettre en ligne</h2>
         <p>
-          Le site est un dossier statique : il est publié sur <strong>GitHub Pages</strong>,
-          sans étape de compilation. L'adresse à partager est l'adresse protégée par Cloudflare :
-          <code>pixel-lab-guard.pixel-lab-snt.workers.dev</code>.
+          Le site est un dossier statique : il est publié <strong>en direct sur Cloudflare Pages</strong>,
+          sans étape de compilation ni intermédiaire. L'adresse à partager est
+          <code>pixel-lab-snt.pages.dev</code>.
         </p>
         <p>
-          Devant cette adresse, un <strong>Worker Cloudflare</strong>
-          (<code>pixel-lab-guard</code>) filtre les visiteurs : les robots connus
-          (leur «&nbsp;user-agent&nbsp;» : curl, Googlebot, scripts…) reçoivent un refus 403&thinsp;;
-          les autres voient d'abord une page de vérification JavaScript, qui pose un cookie
-          de 12 heures avant de laisser passer vers le site.
+          Les en-têtes de sécurité (anti-sniffing du contenu, cadre bloqué aux autres sites,
+          politique de provenance et de permissions) sont posés par le fichier
+          <code>_headers</code>, lu directement par Cloudflare Pages à chaque réponse.
         </p>
         <p>
-          <strong>Limite connue&nbsp;:</strong> l'adresse d'origine (non affichée) reste joignable directement pour qui connaît son URL.
-          Seule l'adresse partagée, en <code>workers.dev</code>, passe par ce filtre.
-          Un robot capable d'exécuter du JavaScript et de garder ses cookies pourrait
-          aussi passer : c'est une protection simple, pas le «&nbsp;Bot Fight Mode&nbsp;»
-          payant de Cloudflare.
+          <strong>Limite connue&nbsp;:</strong> l'adresse est publique et directe, sans filtre
+          anti-robots : n'importe quel visiteur peut l'ouvrir. C'est un site scolaire statique,
+          sans compte ni donnée personnelle — l'accès simple et direct a été préféré à un filtre.
         </p>
       </div>
 
@@ -170,7 +172,7 @@
           <li>Programme de SNT, Seconde GT — Éduscol, thème « La photographie numérique »</li>
           <li>MDN Web Docs — CanvasRenderingContext2D : filtres CSS, getImageData, toDataURL</li>
           <li>JPEG (ITU T.81) — blocs de 8 × 8 pixels, transformation et quantification</li>
-          <li>Documentations GitHub Pages et Cloudflare Workers — déploiement statique et Workers</li>
+          <li>Documentation Cloudflare Pages — déploiement statique et fichier <code>_headers</code></li>
         </ul>
         <p>
           Le site ne contient aucune librairie externe et aucun envoi de données :

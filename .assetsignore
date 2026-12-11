@@ -1,0 +1,10 @@
+.github/
+.gitignore
+.assetsignore
+wrangler.toml
+README.md
+README.txt
+ETAT.md
+MEMOIRE.md
+cloudflare-worker/
+.netlify/

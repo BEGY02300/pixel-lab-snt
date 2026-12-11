@@ -1,5 +1,7 @@
-# Hors du dépôt public GitHub Pages :
-# le Worker Cloudflare et les notes de travail restent en local.
+# Hors du dépôt public :
+# l'ancien Worker Cloudflare et les notes de travail restent en local.
 cloudflare-worker/
 ETAT.md
+MEMOIRE.md
 .netlify/
+.wrangler/

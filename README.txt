@@ -25,8 +25,8 @@ il suffit d'ouvrir index.html dans un navigateur (double-clic).
 
 EN LIGNE
 --------
-Adresse protégée (à partager) :
-  https://pixel-lab-guard.pixel-lab-snt.workers.dev
+Adresse en ligne (à partager, Cloudflare Pages en direct) :
+  https://pixel-lab-snt.pages.dev
 
 Dépôt GitHub :
   https://github.com/BEGY02300/pixel-lab-snt
