@@ -1,0 +1,43 @@
+name: Vérification du site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Liens et syntaxe JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Configuration de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Vérification des liens et ressources locales
+        run: python tools/check_site.py
+
+      - name: Configuration de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Vérification de la syntaxe JavaScript
+        run: |
+          for file in js/*.js; do
+            echo "node --check $file"
+            node --check "$file"
+          done

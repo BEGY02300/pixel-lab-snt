@@ -3,6 +3,8 @@
 ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-site_en_direct-F38020?logo=cloudflare&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-statique-E34F26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanille-F7DF1E?logo=javascript&logoColor=black)
+[![Vérification du site](https://github.com/BEGY02300/pixel-lab-snt/actions/workflows/check.yml/badge.svg)](https://github.com/BEGY02300/pixel-lab-snt/actions/workflows/check.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 
 Un mini-site interactif pour le chapitre « La photographie numérique » :
 modifier les pixels, lire leurs valeurs RVB et comparer PNG et JPEG,
@@ -52,8 +54,39 @@ css/style.css
 js/main.js  js/samples.js  js/editeur.js  js/pixels.js  js/compression.js
 _headers        # en-têtes de sécurité Cloudflare Pages
 wrangler.toml   # configuration du projet Cloudflare Pages
+tools/          # vérification des liens locaux (CI)
 ```
+
+## Vérifications
+
+```sh
+python tools/check_site.py          # liens et ressources locales
+node --check js/main.js            # syntaxe d'un script (idem pour les autres)
+```
+
+Le workflow `check.yml` exécute ces contrôles à chaque pull request.
 
 ## Projet
 
 Réalisé dans le cadre du cours de SNT — Seconde 2de GT.
+
+## Contribuer
+
+Les contributions sont bienvenues. Lisez [CONTRIBUTING.md](CONTRIBUTING.md)
+avant d'ouvrir une pull request et utilisez les modèles d'issue. En participant,
+vous acceptez le [code de conduite](CODE_OF_CONDUCT.md).
+
+## Sécurité
+
+N'ouvrez pas d'issue publique pour une vulnérabilité : utilisez le
+signalement privé de l'onglet
+[Security](https://github.com/BEGY02300/pixel-lab-snt/security/advisories/new).
+Voir [SECURITY.md](SECURITY.md).
+
+## Licence
+
+Distribué sous licence **MIT**. Voir [LICENSE](LICENSE).
+
+## Auteur
+
+Réalisé par Auguste ([@BEGY02300](https://github.com/BEGY02300)).
