@@ -35,8 +35,15 @@ jobs:
           fi
           echo "Secrets presents"
 
+      - name: Préparer les fichiers à publier
+        run: |
+          mkdir -p dist
+          cp index.html editeur.html pixels.html compression.html comment.html dist/
+          cp -r css js dist/
+          cp _headers dist/
+
       - name: Deploy Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy . --project-name=pixel-lab-snt --branch=main
+        run: npx --yes wrangler@4 pages deploy dist --project-name=pixel-lab-snt --branch=main
