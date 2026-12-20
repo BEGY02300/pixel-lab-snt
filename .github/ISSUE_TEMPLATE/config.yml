@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Site en ligne
+    url: https://pixel-lab-snt.pages.dev
+    about: Tester le site avant d'ouvrir une issue.
+  - name: Signaler une vulnérabilité (privé)
+    url: https://github.com/BEGY02300/pixel-lab-snt/security/advisories/new
+    about: Ne publiez pas une faille de sécurité dans une issue publique.

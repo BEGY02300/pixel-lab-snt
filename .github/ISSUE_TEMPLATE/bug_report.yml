@@ -1,0 +1,95 @@
+name: Rapport de bug
+description: Signaler une page qui ne fonctionne pas comme prévu
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire le problème.
+        Pour une faille de sécurité, n'ouvrez pas d'issue publique :
+        utilisez l'onglet **Security** du dépôt (voir SECURITY.md).
+
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Vérifications préalables
+      options:
+        - label: J'ai cherché parmi les issues existantes et aucune ne décrit déjà ce problème.
+          required: true
+        - label: Je n'inclus aucune photo personnelle, adresse e-mail ou donnée sensible.
+          required: true
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page concernée
+      options:
+        - Accueil (index.html)
+        - Éditeur (editeur.html)
+        - Pixels (pixels.html)
+        - Compression (compression.html)
+        - Comment j'ai fait (comment.html)
+        - Plusieurs pages / navigation
+    validations:
+      required: true
+
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et version
+      placeholder: "Firefox 133, Chrome 131, Safari 18..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: Système d'exploitation
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+        - Autre
+    validations:
+      required: true
+
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Ouvrir ...
+        2. Charger une image d'exemple
+        3. Régler ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+
+  - type: textarea
+    id: obtenu
+    attributes:
+      label: Résultat obtenu
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Erreurs de la console
+      description: Ouvrez les outils de développement (F12) > Console et collez le texte. Pas de capture si possible.
+      render: shell
+
+  - type: textarea
+    id: contexte
+    attributes:
+      label: Contexte supplémentaire
+      description: Capture d'écran générique, taille de l'image, réglage précis...

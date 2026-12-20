@@ -1,0 +1,46 @@
+name: Demande de fonctionnalité
+description: Proposer une amélioration pédagogique ou technique
+title: "[Fonctionnalité]: "
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Vérifications préalables
+      options:
+        - label: J'ai cherché parmi les issues existantes et aucune ne propose déjà cette idée.
+          required: true
+
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Quel problème cette fonction résoudrait-elle ?
+      description: "Pensez au public visé : élèves de 2de, enseignant, visiteur."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution proposée
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+
+  - type: checkboxes
+    id: contraintes
+    attributes:
+      label: Contraintes du projet
+      options:
+        - label: Cette idée peut être réalisée sans librairie externe ni étape de compilation.
+        - label: Cette idée reste utilisable au clavier et sur un écran étroit.
+
+  - type: textarea
+    id: contexte
+    attributes:
+      label: Contexte supplémentaire
+      description: Croquis, explications du chapitre SNT concerné, exemples d'autres sites.
